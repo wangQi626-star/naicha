@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.NaichawuliaoDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.NaichawuliaoEntity" id="naichawuliaoMap">
+        <result property="wuliaobianhao" column="wuliaobianhao"/>
+        <result property="wuliaomingcheng" column="wuliaomingcheng"/>
+        <result property="wuliaofenlei" column="wuliaofenlei"/>
+        <result property="cunfangweizhi" column="cunfangweizhi"/>
+        <result property="shoujia" column="shoujia"/>
+        <result property="gongyingshang" column="gongyingshang"/>
+        <result property="chengben" column="chengben"/>
+        <result property="shuliang" column="shuliang"/>
+        <result property="wuliaoxiangqing" column="wuliaoxiangqing"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.NaichawuliaoVO" >
+		SELECT * FROM naichawuliao  naichawuliao         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.NaichawuliaoVO" >
+		SELECT  naichawuliao.* FROM naichawuliao  naichawuliao 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.NaichawuliaoView" >
+
+		SELECT  naichawuliao.* FROM naichawuliao  naichawuliao 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.NaichawuliaoView" >
+		SELECT * FROM naichawuliao  naichawuliao <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

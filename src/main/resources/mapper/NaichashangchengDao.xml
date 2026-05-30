@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.NaichashangchengDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.NaichashangchengEntity" id="naichashangchengMap">
+        <result property="naichamingcheng" column="naichamingcheng"/>
+        <result property="naichaleibie" column="naichaleibie"/>
+        <result property="naichatupian" column="naichatupian"/>
+        <result property="yinpinguige" column="yinpinguige"/>
+        <result property="naichakouwei" column="naichakouwei"/>
+        <result property="naichatese" column="naichatese"/>
+        <result property="onelimittimes" column="onelimittimes"/>
+        <result property="alllimittimes" column="alllimittimes"/>
+        <result property="peiliaobiao" column="peiliaobiao"/>
+        <result property="naichajieshao" column="naichajieshao"/>
+        <result property="yuangonggonghao" column="yuangonggonghao"/>
+        <result property="yuangongxingming" column="yuangongxingming"/>
+        <result property="sales" column="sales"/>
+        <result property="clicktime" column="clicktime"/>
+        <result property="discussnum" column="discussnum"/>
+        <result property="price" column="price"/>
+        <result property="onshelves" column="onshelves"/>
+        <result property="storeupnum" column="storeupnum"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.NaichashangchengVO" >
+		SELECT * FROM naichashangcheng  naichashangcheng         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.NaichashangchengVO" >
+		SELECT  naichashangcheng.* FROM naichashangcheng  naichashangcheng 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.NaichashangchengView" >
+
+		SELECT  naichashangcheng.* FROM naichashangcheng  naichashangcheng 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.NaichashangchengView" >
+		SELECT * FROM naichashangcheng  naichashangcheng <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

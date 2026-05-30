@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.WuliaofenleiDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.WuliaofenleiEntity" id="wuliaofenleiMap">
+        <result property="wuliaofenlei" column="wuliaofenlei"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.WuliaofenleiVO" >
+		SELECT * FROM wuliaofenlei  wuliaofenlei         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.WuliaofenleiVO" >
+		SELECT  wuliaofenlei.* FROM wuliaofenlei  wuliaofenlei 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.WuliaofenleiView" >
+
+		SELECT  wuliaofenlei.* FROM wuliaofenlei  wuliaofenlei 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.WuliaofenleiView" >
+		SELECT * FROM wuliaofenlei  wuliaofenlei <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>
